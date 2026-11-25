@@ -1,0 +1,9 @@
+{
+  "schema": "kitforge.source_tree_hash.v1",
+  "slug": "nodebb",
+  "repo": "https://github.com/NodeBB/NodeBB",
+  "ref": "v4.16.8",
+  "commit": "f7ee36d64fee09a39229836dbabad79044f18172",
+  "tree_listing_sha256": "6a6d1348fa2fafd76dea0c49bbb9f18ead2fcfc5b36ff252b7b653afd6a45d98",
+  "file_count": 5803
+}

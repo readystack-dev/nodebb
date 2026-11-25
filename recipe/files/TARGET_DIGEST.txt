@@ -1,0 +1,8 @@
+image_manifest_digest=sha256:b167955e187714eceb41175041922276b0fedfa7e58f953a472abb720738a96c
+config_digest=sha256:5663e64bb5029bd4c38a17f16b703c5dcac47f7703075c393d138585b6794504
+tag=readystack/nodebb:v4.16.8-CE-ubuntu24.04-r2
+probe_port=4567
+probe_path=/api/v3/ping
+probe_timeout=180
+verify_boot=skip
+verify_boot_reason=this image needs db (not part of this archive); boot it with your own services as the admin handbook describes

@@ -1,0 +1,72 @@
+{
+  "apt_refresh": [
+    {
+      "min_version": "5.38.2-3.2ubuntu0.7",
+      "package": "perl-base",
+      "reason": "USN-9006-1: perl-base 5.38.2-3.2ubuntu0.6 -> 5.38.2-3.2ubuntu0.7"
+    }
+  ],
+  "build_method": "source-rebuild-node",
+  "chain_id": 1153,
+  "dep_bumps": [
+    {
+      "module": "fflate",
+      "to": "0.7.5",
+      "why": "GHSA-px8p-9vwx-vf98: fflate 0.7.3 -> 0.7.5"
+    }
+  ],
+  "expected_residuals": [],
+  "images": [
+    {
+      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "ref": "ubuntu:24.04",
+      "role": "builder"
+    },
+    {
+      "digest": "sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289",
+      "ref": "ubuntu:24.04",
+      "role": "base"
+    }
+  ],
+  "mod_replaces": [],
+  "runtime_packages": [
+    "ca-certificates",
+    "tzdata",
+    "curl",
+    "dumb-init"
+  ],
+  "schema": "kitforge.toolchain_lock.v1",
+  "slug": "nodebb",
+  "source": {
+    "build_cmds": [
+      "redis-server --daemonize yes --save '' --appendonly no --bind 127.0.0.1 --port 6379 && for i in $(seq 1 30); do redis-cli ping >/dev/null 2>&1 && break; sleep 1; done && NODEBB_URL=http://localhost:4567 NODEBB_DB=redis NODEBB_DB_HOST=127.0.0.1 NODEBB_DB_PORT=6379 NODEBB_DB_NAME=0 NODEBB_ADMIN_USERNAME=rsbuild NODEBB_ADMIN_PASSWORD=RsBuild123! NODEBB_ADMIN_EMAIL=build@readystack.invalid node app --setup && test -d build && echo \"nodebb assets built: $(ls build | tr '\\n' ' ')\" && rm -f config.json && (redis-cli shutdown nosave || true)"
+    ],
+    "builder_image": "ubuntu:24.04",
+    "commit": "f7ee36d64fee09a39229836dbabad79044f18172",
+    "commit_epoch": 1794515379,
+    "install_cmd": "npm install --omit=dev --no-audit --no-fund",
+    "native_build_packages": [
+      "python3",
+      "make",
+      "g++",
+      "pkg-config",
+      "redis-server",
+      "redis-tools"
+    ],
+    "node_dist": {
+      "sha256": "061ec3e3062115705b56b51fa9cc330ab50d34b6969387d4e4b1a50c6809acc2",
+      "version": "24.22.3"
+    },
+    "node_version": "24",
+    "package_manager": "npm",
+    "pre_install_cmds": [
+      "cp install/package.json package.json"
+    ],
+    "ref": "v4.16.8",
+    "repo": "https://github.com/NodeBB/NodeBB",
+    "source_date_epoch": 1795161162,
+    "source_date_epoch_basis": "release-cut",
+    "source_date_epoch_provenance": "the time release v4.16.8-CE-ubuntu24.04-r2 was cut (2026-11-20T07:52:42Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f7ee36d64fee, dated 2026-11-12T20:29:39Z (source.commit_epoch)."
+  },
+  "version": "v4.16.8"
+}

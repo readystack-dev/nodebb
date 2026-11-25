@@ -1,0 +1,31 @@
+{
+  "bases": [
+    {
+      "digest": "sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a",
+      "layout": "bases/ubuntu_24.04_9c7f200c07e3.oci",
+      "ref": "ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289"
+    }
+  ],
+  "engine": {
+    "archive": "toolchain/buildkit.tar",
+    "image_digest": "sha256:e0e67ea9c4bb07bdef683e29f70f3b623d1eb9c82274a9ec04e6bb0511449fb0",
+    "kind": "buildkit",
+    "tag": "moby/buildkit:v0.31.2"
+  },
+  "inputs": {
+    "context": ".",
+    "dockerfile": "Dockerfile.offline.pinned",
+    "mtime_policy": "clamp",
+    "source_date_epoch": 1795161162,
+    "tree_hash": "sha256:71b5a119a1b6e7550804ed835a226a76f55153d39f6ef1dcca9e3ee355e0c772"
+  },
+  "probe": {
+    "skip": "this image needs db (not part of this archive); boot it with your own services as the admin handbook describes"
+  },
+  "schema": "readystack-rebuild-bundle/v0.1",
+  "subject": {
+    "config_digest": "sha256:5663e64bb5029bd4c38a17f16b703c5dcac47f7703075c393d138585b6794504",
+    "image_manifest_digest": "sha256:b167955e187714eceb41175041922276b0fedfa7e58f953a472abb720738a96c",
+    "name": "docker.io/readystack/nodebb:v4.16.8-CE-ubuntu24.04-r2"
+  }
+}
