@@ -1,6 +1,6 @@
-image_manifest_digest=sha256:b167955e187714eceb41175041922276b0fedfa7e58f953a472abb720738a96c
-config_digest=sha256:5663e64bb5029bd4c38a17f16b703c5dcac47f7703075c393d138585b6794504
-tag=readystack/nodebb:v4.16.8-CE-ubuntu24.04-r2
+image_manifest_digest=sha256:2bb1fb0de15d2d38e0d789a232436310e7cece49ed7fac0f293cb414d8110e50
+config_digest=sha256:2c84e488b07dcab1da545951de6614690e5c6ee415647194a4317abebec84b71
+tag=readystack/nodebb:v4.16.9-CE-ubuntu24.04-r1
 probe_port=4567
 probe_path=/api/v3/ping
 probe_timeout=180

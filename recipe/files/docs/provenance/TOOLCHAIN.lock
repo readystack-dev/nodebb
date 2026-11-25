@@ -7,7 +7,7 @@
     }
   ],
   "build_method": "source-rebuild-node",
-  "chain_id": 1153,
+  "chain_id": 1236,
   "dep_bumps": [
     {
       "module": "fflate",
@@ -42,8 +42,8 @@
       "redis-server --daemonize yes --save '' --appendonly no --bind 127.0.0.1 --port 6379 && for i in $(seq 1 30); do redis-cli ping >/dev/null 2>&1 && break; sleep 1; done && NODEBB_URL=http://localhost:4567 NODEBB_DB=redis NODEBB_DB_HOST=127.0.0.1 NODEBB_DB_PORT=6379 NODEBB_DB_NAME=0 NODEBB_ADMIN_USERNAME=rsbuild NODEBB_ADMIN_PASSWORD=RsBuild123! NODEBB_ADMIN_EMAIL=build@readystack.invalid node app --setup && test -d build && echo \"nodebb assets built: $(ls build | tr '\\n' ' ')\" && rm -f config.json && (redis-cli shutdown nosave || true)"
     ],
     "builder_image": "ubuntu:24.04",
-    "commit": "f7ee36d64fee09a39229836dbabad79044f18172",
-    "commit_epoch": 1794515379,
+    "commit": "9df08d2c0987fdce6047992e4274cb2cbfd1948d",
+    "commit_epoch": 1795186468,
     "install_cmd": "npm install --omit=dev --no-audit --no-fund",
     "native_build_packages": [
       "python3",
@@ -62,11 +62,11 @@
     "pre_install_cmds": [
       "cp install/package.json package.json"
     ],
-    "ref": "v4.16.8",
+    "ref": "v4.16.9",
     "repo": "https://github.com/NodeBB/NodeBB",
-    "source_date_epoch": 1795161162,
+    "source_date_epoch": 1795543257,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v4.16.8-CE-ubuntu24.04-r2 was cut (2026-11-20T07:52:42Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit f7ee36d64fee, dated 2026-11-12T20:29:39Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v4.16.9-CE-ubuntu24.04-r1 was cut (2026-11-24T18:00:57Z), by scripts/retarget.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9df08d2c0987, dated 2026-11-20T14:54:28Z (source.commit_epoch)."
   },
-  "version": "v4.16.8"
+  "version": "v4.16.9"
 }

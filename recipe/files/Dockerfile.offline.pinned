@@ -18,7 +18,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     rm -rf /var/lib/apt/lists/* \
            /var/log/dpkg.log /var/log/alternatives.log /var/log/apt /var/cache/ldconfig/aux-cache /var/cache/fontconfig
 COPY --from=nodedist /opt/node/ /usr/local/
-ARG SOURCE_DATE_EPOCH=1795161162
+ARG SOURCE_DATE_EPOCH=1795543257
 RUN node --version && groupadd -r -g 1001 nodebb && useradd -r -u 1001 -g nodebb -d /app -m nodebb && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
     sed -ri "s/^([^:]*:[^:]*):[0-9]*:/\1:$((SOURCE_DATE_EPOCH/86400)):/" /etc/shadow && \
@@ -28,7 +28,7 @@ RUN mkdir -p /app /app/public/uploads /app/logs && chown -R nodebb:nodebb /app /
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chown nodebb:nodebb /usr/local/bin/entrypoint.sh; chmod 0755 /usr/local/bin/entrypoint.sh
 LABEL org.opencontainers.image.title="NodeBB"
-LABEL org.opencontainers.image.version="v4.16.8-CE-ubuntu24.04-r2"
+LABEL org.opencontainers.image.version="v4.16.9-CE-ubuntu24.04-r1"
 LABEL org.opencontainers.image.licenses="GPL-3.0-only"
 LABEL org.opencontainers.image.source="https://github.com/NodeBB/NodeBB"
 LABEL org.opencontainers.image.description="Self-hosted community forum platform"
@@ -37,7 +37,7 @@ LABEL readystack.product="nodebb"
 LABEL readystack.edition="CE"
 LABEL readystack.build_method="source-rebuild-node"
 LABEL readystack.license.notice="GPL-3.0-only; corresponding source is provided in the shipped archive"
-LABEL org.opencontainers.image.revision="f7ee36d64fee09a39229836dbabad79044f18172"
+LABEL org.opencontainers.image.revision="9df08d2c0987fdce6047992e4274cb2cbfd1948d"
 HEALTHCHECK --interval=5s --timeout=30s --start-period=90s \
   CMD curl -fsS -o /dev/null http://127.0.0.1:4567/api/v3/ping || exit 1
 USER nodebb

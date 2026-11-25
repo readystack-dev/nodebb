@@ -17,7 +17,7 @@ RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-ins
 COPY --from=nodedist /opt/node/ /usr/local/
 RUN node --version && npm --version
 WORKDIR /app
-RUN git clone --depth 1 --branch v4.16.8 -q https://github.com/NodeBB/NodeBB . && test "$(git rev-parse HEAD)" = f7ee36d64fee09a39229836dbabad79044f18172
+RUN git clone --depth 1 --branch v4.16.9 -q https://github.com/NodeBB/NodeBB . && test "$(git rev-parse HEAD)" = 9df08d2c0987fdce6047992e4274cb2cbfd1948d
 RUN cp install/package.json package.json
 RUN node -e "const p=require('./package.json');p.overrides=Object.assign(p.overrides||{},{'fflate':'0.7.5'});const _b={'fflate':'0.7.5'};for(const _k in _b){if(p.dependencies&&p.dependencies[_k]!==undefined)p.dependencies[_k]=_b[_k];if(p.devDependencies&&p.devDependencies[_k]!==undefined)p.devDependencies[_k]=_b[_k];}require('fs').writeFileSync('package.json',JSON.stringify(p,null,2))"
 RUN npm install --omit=dev --no-audit --no-fund

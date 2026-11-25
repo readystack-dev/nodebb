@@ -2,8 +2,8 @@
   "schema": "kitforge.custody_inputs.v1",
   "slug": "nodebb",
   "repo": "https://github.com/NodeBB/NodeBB",
-  "ref": "v4.16.8",
-  "commit": "f7ee36d64fee09a39229836dbabad79044f18172",
+  "ref": "v4.16.9",
+  "commit": "9df08d2c0987fdce6047992e4274cb2cbfd1948d",
   "edition": "CE",
   "ce_audit": {
     "ce_only": true,
