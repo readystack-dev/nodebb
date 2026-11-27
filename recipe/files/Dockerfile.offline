@@ -18,7 +18,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     rm -rf /var/lib/apt/lists/* \
            /var/log/dpkg.log /var/log/alternatives.log /var/log/apt /var/cache/ldconfig/aux-cache /var/cache/fontconfig
 COPY --from=nodedist /opt/node/ /usr/local/
-ARG SOURCE_DATE_EPOCH=1795543257
+ARG SOURCE_DATE_EPOCH=1795672793
 RUN node --version && groupadd -r -g 1001 nodebb && useradd -r -u 1001 -g nodebb -d /app -m nodebb && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
     sed -ri "s/^([^:]*:[^:]*):[0-9]*:/\1:$((SOURCE_DATE_EPOCH/86400)):/" /etc/shadow && \
@@ -28,7 +28,7 @@ RUN mkdir -p /app /app/public/uploads /app/logs && chown -R nodebb:nodebb /app /
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chown nodebb:nodebb /usr/local/bin/entrypoint.sh; chmod 0755 /usr/local/bin/entrypoint.sh
 LABEL org.opencontainers.image.title="NodeBB"
-LABEL org.opencontainers.image.version="v4.16.9-CE-ubuntu24.04-r1"
+LABEL org.opencontainers.image.version="v4.16.9-CE-ubuntu24.04-r2"
 LABEL org.opencontainers.image.licenses="GPL-3.0-only"
 LABEL org.opencontainers.image.source="https://github.com/NodeBB/NodeBB"
 LABEL org.opencontainers.image.description="Self-hosted community forum platform"
