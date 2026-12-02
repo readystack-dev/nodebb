@@ -6,13 +6,13 @@
 
 # NodeBB: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/nodebb:v4.16.9-CE-ubuntu24.04-r3`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/nodebb:v4.16.9-CE-ubuntu24.04-r4`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v4.16.9-CE-ubuntu24.04-r3](https://github.com/readystack-dev/nodebb/releases/tag/v4.16.9-CE-ubuntu24.04-r3)
-- Image: [`docker.io/readystack/nodebb:v4.16.9-CE-ubuntu24.04-r3`](https://hub.docker.com/r/readystack/nodebb/tags), manifest digest `sha256:9b7ed3577156c42b0cd79c0f8a5e728f07d2d87ae127e6fdf08f48d39463b15c`
+- Release: [v4.16.9-CE-ubuntu24.04-r4](https://github.com/readystack-dev/nodebb/releases/tag/v4.16.9-CE-ubuntu24.04-r4)
+- Image: [`docker.io/readystack/nodebb:v4.16.9-CE-ubuntu24.04-r4`](https://hub.docker.com/r/readystack/nodebb/tags), manifest digest `sha256:31223856184fb08e9b8bde3093b2b35bf6f51c604a534e6b88bd248dee38446c`
 - Product page: https://readystack.dev/products/nodebb
 - Source and build recipe: https://readystack.dev/products/nodebb/recipe
-- Build trail: https://readystack.dev/products/nodebb/trail/v4.16.9-CE-ubuntu24.04-r3
+- Build trail: https://readystack.dev/products/nodebb/trail/v4.16.9-CE-ubuntu24.04-r4
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=nodebb
 
 ## The image
@@ -45,7 +45,7 @@ NodeBB is distributed under its upstream licence (GPL-3.0-only); the kit contain
 
 ## Download
 
-From the [v4.16.9-CE-ubuntu24.04-r3 release](https://github.com/readystack-dev/nodebb/releases/tag/v4.16.9-CE-ubuntu24.04-r3): `ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r3.tar.gz` (394.6 MB), SHA-256 `595783a8adb49c7022f1ac09bc50ecb6a6a3fb497fd9b6f79fa7c82e13db6d1d`.
+From the [v4.16.9-CE-ubuntu24.04-r4 release](https://github.com/readystack-dev/nodebb/releases/tag/v4.16.9-CE-ubuntu24.04-r4): `ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r4.tar.gz` (396.5 MB), SHA-256 `563ee8e56450dc8b9717bc08d44d558fedc1fd455af357e24960ff5dc97d7df1`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r3.rebuild.json.sigstore ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r3.rebuild.json
+  --bundle ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r4.rebuild.json.sigstore ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r4.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r3.tar.gz
-cd v4.16.9-CE-ubuntu24.04-r3
+tar -xpzf ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r4.tar.gz
+cd v4.16.9-CE-ubuntu24.04-r4
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r3.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r4.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

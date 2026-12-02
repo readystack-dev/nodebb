@@ -19,7 +19,7 @@ RUN node --version && npm --version
 WORKDIR /app
 RUN git clone --depth 1 --branch v4.16.9 -q https://github.com/NodeBB/NodeBB . && test "$(git rev-parse HEAD)" = 9df08d2c0987fdce6047992e4274cb2cbfd1948d
 RUN cp install/package.json package.json
-RUN node -e "const p=require('./package.json');p.overrides=Object.assign(p.overrides||{},{'fflate':'0.7.5','cross-spawn':'7.1.0'});const _b={'fflate':'0.7.5','cross-spawn':'7.1.0'};for(const _k in _b){if(p.dependencies&&p.dependencies[_k]!==undefined)p.dependencies[_k]=_b[_k];if(p.devDependencies&&p.devDependencies[_k]!==undefined)p.devDependencies[_k]=_b[_k];}require('fs').writeFileSync('package.json',JSON.stringify(p,null,2))"
+RUN node -e "const p=require('./package.json');p.overrides=Object.assign(p.overrides||{},{'fflate':'0.7.5','cross-spawn':'7.1.0','ws':'8.23.0'});const _b={'fflate':'0.7.5','cross-spawn':'7.1.0','ws':'8.23.0'};for(const _k in _b){if(p.dependencies&&p.dependencies[_k]!==undefined)p.dependencies[_k]=_b[_k];if(p.devDependencies&&p.devDependencies[_k]!==undefined)p.devDependencies[_k]=_b[_k];}require('fs').writeFileSync('package.json',JSON.stringify(p,null,2))"
 RUN npm install --omit=dev --no-audit --no-fund
 RUN redis-server --daemonize yes --save '' --appendonly no --bind 127.0.0.1 --port 6379 && for i in $(seq 1 30); do redis-cli ping >/dev/null 2>&1 && break; sleep 1; done && NODEBB_URL=http://localhost:4567 NODEBB_DB=redis NODEBB_DB_HOST=127.0.0.1 NODEBB_DB_PORT=6379 NODEBB_DB_NAME=0 NODEBB_ADMIN_USERNAME=rsbuild NODEBB_ADMIN_PASSWORD=RsBuild123! NODEBB_ADMIN_EMAIL=build@readystack.invalid node app --setup && test -d build && echo "nodebb assets built: $(ls build | tr '\n' ' ')" && rm -f config.json && (redis-cli shutdown nosave || true)
 RUN npm prune --omit=dev

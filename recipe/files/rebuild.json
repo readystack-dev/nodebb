@@ -16,16 +16,16 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796104717,
-    "tree_hash": "sha256:0e5838e0637f0139a8fb30d6fea60b1465dce9f2e067ba962b308fb01b7a7d32"
+    "source_date_epoch": 1796162375,
+    "tree_hash": "sha256:21b2d755ad9087286c9672fb723bd02b35c58d484343a6334ad422b1b1b15473"
   },
   "probe": {
     "skip": "this image needs db (not part of this archive); boot it with your own services as the admin handbook describes"
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:4f5f7fc5283ef75d8f8001b8dbb845b8f9b4ee446fbb123832a18a4dccc3c617",
-    "image_manifest_digest": "sha256:9b7ed3577156c42b0cd79c0f8a5e728f07d2d87ae127e6fdf08f48d39463b15c",
-    "name": "docker.io/readystack/nodebb:v4.16.9-CE-ubuntu24.04-r3"
+    "config_digest": "sha256:e4ae1597d6b3f45d2972f0675d6f39bf07a96e7d9ca37d66fd0706c63cd45e0e",
+    "image_manifest_digest": "sha256:31223856184fb08e9b8bde3093b2b35bf6f51c604a534e6b88bd248dee38446c",
+    "name": "docker.io/readystack/nodebb:v4.16.9-CE-ubuntu24.04-r4"
   }
 }
