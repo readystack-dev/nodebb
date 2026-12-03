@@ -1,7 +1,7 @@
 {
   "schema": "kitforge.build_recipe.v1",
   "slug": "nodebb",
-  "image": "readystack/nodebb:v4.16.9-CE-ubuntu24.04-r4",
+  "image": "readystack/nodebb:v4.16.9-CE-ubuntu24.04-r5",
   "build_method": "source-rebuild-node",
   "source": {
     "repo": "https://github.com/NodeBB/NodeBB",
@@ -11,7 +11,7 @@
     "node_dist": {
       "version": "24.23.0",
       "sha256": "87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a",
-      "_note": "The official nodejs.org build node-v24.22.2-linux-x64.tar.gz (latest 24.x on 2026-10-29; 24.22.1 of 2026-10-20 is the Node.js security release that fixes CVE-2026-111497 in the Brotli copy Node compiles in, Bitnami BIT-node-2026-111497: affected before 24.22.1). sha256 copied from https://nodejs.org/dist/v24.22.2/SHASUMS256.txt.asc, whose signature verified as a Good signature from Node.js release key 5BE8A3F6C8A5C01D106C0AD820B1A390B168D356 (Antoine du Hamel, listed in nodejs/release-keys) on 2026-10-29. Dockerfile.vendor checks the download against both the published SHASUMS256.txt and this pin and exports the tarball, SHASUMS256.txt and its .sig to vendored/node/; the offline build re-checks this sha256 before installing it into the runtime. Builder and runtime run this one Node build. Bump version + sha256 together for a Node security release."
+      "_note": "The official nodejs.org build node-v24.23.0-linux-x64.tar.gz; its sha256 is the one https://nodejs.org/dist/v24.23.0/SHASUMS256.txt lists (checked against that file on 2026-12-03). It moved from 24.22.2 with a re-release revision; the reason is recorded in _pin_reasons."
     },
     "package_manager": "npm",
     "pre_install_cmds": [
@@ -32,8 +32,8 @@
       "redis-server --daemonize yes --save '' --appendonly no --bind 127.0.0.1 --port 6379 && for i in $(seq 1 30); do redis-cli ping >/dev/null 2>&1 && break; sleep 1; done && NODEBB_URL=http://localhost:4567 NODEBB_DB=redis NODEBB_DB_HOST=127.0.0.1 NODEBB_DB_PORT=6379 NODEBB_DB_NAME=0 NODEBB_ADMIN_USERNAME=rsbuild NODEBB_ADMIN_PASSWORD=RsBuild123! NODEBB_ADMIN_EMAIL=build@readystack.invalid node app --setup && test -d build && echo \"nodebb assets built: $(ls build | tr '\\n' ' ')\" && rm -f config.json && (redis-cli shutdown nosave || true)"
     ],
     "_build_cmds_note": "ONE RUN, NOT FIVE, AND THAT IS LOAD-BEARING. The node renderer emits each build_cmd as its own RUN instruction, and a daemon started with --daemonize does not survive to the next layer \u2014 so `redis-server` on one line and `node app --setup` on the next would hand setup no database at all. Chaining them with && keeps the daemon alive for the commands that need it.\n\nTHE ASSET BUILD NEEDS A LIVE DATABASE. src/meta/build.js beforeBuild() calls db.init(): it reads the active plugin and theme set out of the database to decide what to compile, so the build cannot run against nothing. A transient redis inside the build stage satisfies that, and `--network=none` still provides loopback, so this works in the hermetic replay too. Setup performs the build itself (src/cli/setup.js calls build.buildAll() unless skip-build), which is why there is no separate build step. The redis-cli ping loop is there because --daemonize returns before the socket is actually accepting.\n\nconfig.json is REMOVED afterwards on purpose: setup writes it pointing at 127.0.0.1, the build-time redis, which does not exist at run time. The entrypoint regenerates it against the real database on first boot. The compiled assets under build/ survive, and they are what this stage actually exists to produce.",
-    "source_date_epoch": 1796162375,
-    "source_date_epoch_provenance": "the time release v4.16.9-CE-ubuntu24.04-r4 was cut (2026-12-01T21:59:35Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9df08d2c0987, dated 2026-11-20T14:54:28Z (source.commit_epoch).",
+    "source_date_epoch": 1796194204,
+    "source_date_epoch_provenance": "the time release v4.16.9-CE-ubuntu24.04-r5 was cut (2026-12-02T06:50:04Z), by scripts/retarget.py --rev-bump: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9df08d2c0987, dated 2026-11-20T14:54:28Z (source.commit_epoch).",
     "_version_note": "v4.16.0 is the LATEST GA (queue-latest-version policy), published 2026-09-16. Alpha/beta/rc tags are distinctly suffixed (v4.3.0-beta.2 and similar), so the release list is unambiguous.",
     "commit": "9df08d2c0987fdce6047992e4274cb2cbfd1948d",
     "source_date_epoch_basis": "release-cut",

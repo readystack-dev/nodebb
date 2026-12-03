@@ -1,9 +1,9 @@
 {
   "bases": [
     {
-      "digest": "sha256:9a04f13b3f80ef056361e30868593b1cfd2279fe19e4081cb93a90bf56819d6a",
-      "layout": "bases/ubuntu_24.04_9c7f200c07e3.oci",
-      "ref": "ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289"
+      "digest": "sha256:b7521181b30c566b297c6b60a0a59124213353c05552c67c76285ffef2866486",
+      "layout": "bases/ubuntu_24.04_261d8cb462e9.oci",
+      "ref": "ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2"
     }
   ],
   "engine": {
@@ -16,16 +16,16 @@
     "context": ".",
     "dockerfile": "Dockerfile.offline.pinned",
     "mtime_policy": "clamp",
-    "source_date_epoch": 1796162375,
-    "tree_hash": "sha256:21b2d755ad9087286c9672fb723bd02b35c58d484343a6334ad422b1b1b15473"
+    "source_date_epoch": 1796194204,
+    "tree_hash": "sha256:c0087cff07da01e6b221c192bef554233bdf1582c362323446588d15e74b0900"
   },
   "probe": {
     "skip": "this image needs db (not part of this archive); boot it with your own services as the admin handbook describes"
   },
   "schema": "readystack-rebuild-bundle/v0.1",
   "subject": {
-    "config_digest": "sha256:e4ae1597d6b3f45d2972f0675d6f39bf07a96e7d9ca37d66fd0706c63cd45e0e",
-    "image_manifest_digest": "sha256:31223856184fb08e9b8bde3093b2b35bf6f51c604a534e6b88bd248dee38446c",
-    "name": "docker.io/readystack/nodebb:v4.16.9-CE-ubuntu24.04-r4"
+    "config_digest": "sha256:8ab671cf6d778f77b8968f1a3473e5b1dd72c65978ef8aff79895139e6fb51c8",
+    "image_manifest_digest": "sha256:c85cf5be161ba770cc4e92ca9129f46b224e2623f1bae0be9970b2d161faa1fd",
+    "name": "docker.io/readystack/nodebb:v4.16.9-CE-ubuntu24.04-r5"
   }
 }

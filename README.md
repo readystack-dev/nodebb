@@ -6,13 +6,13 @@
 
 # NodeBB: ReadyStack build kit
 
-The offline build kit for the Docker image `readystack/nodebb:v4.16.9-CE-ubuntu24.04-r4`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
+The offline build kit for the Docker image `readystack/nodebb:v4.16.9-CE-ubuntu24.04-r5`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
-- Release: [v4.16.9-CE-ubuntu24.04-r4](https://github.com/readystack-dev/nodebb/releases/tag/v4.16.9-CE-ubuntu24.04-r4)
-- Image: [`docker.io/readystack/nodebb:v4.16.9-CE-ubuntu24.04-r4`](https://hub.docker.com/r/readystack/nodebb/tags), manifest digest `sha256:31223856184fb08e9b8bde3093b2b35bf6f51c604a534e6b88bd248dee38446c`
+- Release: [v4.16.9-CE-ubuntu24.04-r5](https://github.com/readystack-dev/nodebb/releases/tag/v4.16.9-CE-ubuntu24.04-r5)
+- Image: [`docker.io/readystack/nodebb:v4.16.9-CE-ubuntu24.04-r5`](https://hub.docker.com/r/readystack/nodebb/tags), manifest digest `sha256:c85cf5be161ba770cc4e92ca9129f46b224e2623f1bae0be9970b2d161faa1fd`
 - Product page: https://readystack.dev/products/nodebb
 - Source and build recipe: https://readystack.dev/products/nodebb/recipe
-- Build trail: https://readystack.dev/products/nodebb/trail/v4.16.9-CE-ubuntu24.04-r4
+- Build trail: https://readystack.dev/products/nodebb/trail/v4.16.9-CE-ubuntu24.04-r5
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=nodebb
 
 ## The image
@@ -31,12 +31,12 @@ From the upstream project's own description: https://github.com/NodeBB/NodeBB.
 
 ## This release
 
-- Docker Scout policy grade at release: **A** (94%), graded 2026-12-01 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-03 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
   - Docker Scout counts 102 packages with copyleft licences (GPL, LGPL, MPL), 96 of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
 - Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
 - Runs as a non-root user (`nodebb`).
 - Attestations on the image: an SPDX SBOM and SLSA provenance v1.
-- Rebuilt from this kit with network egress blocked on 2026-12-01; the rebuilt image digest is the published one.
+- Rebuilt from this kit with network egress blocked on 2026-12-03; the rebuilt image digest is the published one.
 - Base: Ubuntu 24.04.
 
 The current grade, measured again every day, is on https://readystack.dev/products/nodebb.
@@ -45,7 +45,7 @@ NodeBB is distributed under its upstream licence (GPL-3.0-only); the kit contain
 
 ## Download
 
-From the [v4.16.9-CE-ubuntu24.04-r4 release](https://github.com/readystack-dev/nodebb/releases/tag/v4.16.9-CE-ubuntu24.04-r4): `ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r4.tar.gz` (396.5 MB), SHA-256 `563ee8e56450dc8b9717bc08d44d558fedc1fd455af357e24960ff5dc97d7df1`.
+From the [v4.16.9-CE-ubuntu24.04-r5 release](https://github.com/readystack-dev/nodebb/releases/tag/v4.16.9-CE-ubuntu24.04-r5): `ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r5.tar.gz` (393.7 MB), SHA-256 `fd52a7d4526cea37311a3947bedf2532960ab4ee07e589b54d62a4354313fe4f`.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -57,18 +57,18 @@ The rebuild statement is signed with the ReadyStack release key. Check the signa
 
 ```sh
 cosign verify-blob --key https://readystack.dev/keys/cosign.pub \
-  --bundle ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r4.rebuild.json.sigstore ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r4.rebuild.json
+  --bundle ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r5.rebuild.json.sigstore ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r5.rebuild.json
 ```
 
 Unpack with `-p` so file modes are kept, then follow the kit's own README.md and docs/REBUILD.md:
 
 ```sh
-tar -xpzf ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r4.tar.gz
-cd v4.16.9-CE-ubuntu24.04-r4
+tar -xpzf ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r5.tar.gz
+cd v4.16.9-CE-ubuntu24.04-r5
 less README.md docs/REBUILD.md
 ```
 
-The build trail (`ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r4.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
+The build trail (`ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r5.trail.json`, signed the same way, and its Markdown copy) records how this release was built and checked.
 
 ## This repository
 

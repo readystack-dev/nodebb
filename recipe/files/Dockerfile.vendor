@@ -3,7 +3,7 @@
 # (all native addons compiled here) + apt CVE-upgrade deb closure -> ./vendored, for a hermetic build.
 # NODE: nodejs.org v24.23.0 linux-x64, pinned by sha256 in the strategy and checked against the release's
 # SHASUMS256.txt; the tarball itself is exported to vendored/node/ so the offline build installs the SAME bytes.
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS nodedist
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS nodedist
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl && rm -rf /var/lib/apt/lists/*
 WORKDIR /nodedist
 RUN curl -fsSLO https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.gz && \
@@ -11,7 +11,7 @@ RUN curl -fsSLO https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.gz 
     grep ' node-v24.23.0-linux-x64.tar.gz$' SHASUMS256.txt | sha256sum -c - && \
     echo '87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a  node-v24.23.0-linux-x64.tar.gz' | sha256sum -c - && \
     mkdir -p /opt/node && tar -xzf node-v24.23.0-linux-x64.tar.gz -C /opt/node --strip-components=1 --no-same-owner
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS nodevendor
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS nodevendor
 ENV PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 PUPPETEER_SKIP_DOWNLOAD=1 CYPRESS_INSTALL_BINARY=0 NPM_CONFIG_FUND=false NPM_CONFIG_AUDIT=false
 RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends git ca-certificates curl python3 make g++ pkg-config redis-server redis-tools && rm -rf /var/lib/apt/lists/*
 COPY --from=nodedist /opt/node/ /usr/local/
@@ -24,7 +24,7 @@ RUN npm install --omit=dev --no-audit --no-fund
 RUN redis-server --daemonize yes --save '' --appendonly no --bind 127.0.0.1 --port 6379 && for i in $(seq 1 30); do redis-cli ping >/dev/null 2>&1 && break; sleep 1; done && NODEBB_URL=http://localhost:4567 NODEBB_DB=redis NODEBB_DB_HOST=127.0.0.1 NODEBB_DB_PORT=6379 NODEBB_DB_NAME=0 NODEBB_ADMIN_USERNAME=rsbuild NODEBB_ADMIN_PASSWORD=RsBuild123! NODEBB_ADMIN_EMAIL=build@readystack.invalid node app --setup && test -d build && echo "nodebb assets built: $(ls build | tr '\n' ' ')" && rm -f config.json && (redis-cli shutdown nosave || true)
 RUN npm prune --omit=dev
 RUN rm -rf .git
-FROM ubuntu:24.04@sha256:9c7f200c07e3d4a03e7249d2c16bf66a51120fb876aa2242cf31451412543289 AS debvendor
+FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS debvendor
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && \
     apt-get -y --download-only --no-install-recommends dist-upgrade && \
