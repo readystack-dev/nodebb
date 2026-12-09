@@ -1,6 +1,6 @@
-# Build kit for `readystack/nodebb:v4.16.9-CE-ubuntu24.04-r6`
+# Build kit for `readystack/nodebb:v4.16.9-CE-ubuntu24.04-r7`
 
-This archive rebuilds the linux/amd64 image `readystack/nodebb:v4.16.9-CE-ubuntu24.04-r6` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:3e2061eb65665fed70261569f777b84744baf156104e92341358a9c64772e5ac` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
+This archive rebuilds the linux/amd64 image `readystack/nodebb:v4.16.9-CE-ubuntu24.04-r7` from its own contents, with the network off, and checks the result against the image digest ReadyStack published, `sha256:4f4e0bf666e7ad1085ee4e1980f45cd73992ca7c1a7b0baec10f8ca93d73480d` (also in `TARGET_DIGEST.txt`). It holds everything the build needs, not the image itself.
 
 Every release of this kit, its recipe and its defect issues are published at https://github.com/readystack-dev/nodebb; the product page is https://readystack.dev/products/nodebb.
 
@@ -9,8 +9,8 @@ Every release of this kit, its recipe and its defect issues are published at htt
 You need linux/amd64 Docker with `buildx` 0.30 or later, `jq` and `tar` (docs/REBUILD.md lists the rest, if any, and the hardware ReadyStack used).
 
 ```
-tar -xpzf ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r6.tar.gz    # -p keeps each file's mode
-cd v4.16.9-CE-ubuntu24.04-r6
+tar -xpzf ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r7.tar.gz    # -p keeps each file's mode
+cd v4.16.9-CE-ubuntu24.04-r7
 ./BUILD_OFFLINE.sh            # builds with the network off, from this archive alone
 ./VERIFY_OFFLINE.sh           # compares the rebuilt digest with the published one, then checks the image
 ```
@@ -25,8 +25,8 @@ ReadyStack signs this archive's `rebuild.json` with its release key once the fin
 
 ```
 curl -fsSLo ../cosign.pub https://readystack.dev/keys/cosign.pub
-curl -fsSLo ../ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r6.rebuild.json.sigstore https://readystack.dev/api/kit/nodebb/v4.16.9-CE-ubuntu24.04-r6/files/ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r6.rebuild.json.sigstore
-python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r6.rebuild.json.sigstore
+curl -fsSLo ../ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r7.rebuild.json.sigstore https://readystack.dev/api/kit/nodebb/v4.16.9-CE-ubuntu24.04-r7/files/ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r7.rebuild.json.sigstore
+python3 docs/rebuild-bundle/rebuild_bundle.py validate . --key ../cosign.pub --signature ../ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r7.rebuild.json.sigstore
 ```
 
 `validate` needs Python 3 and cosign. Without building anything it checks the signature over `rebuild.json`, every file's checksum, the tree hash over every file's path, mode and content, each base image layout's digest and the builder archive. `verify`, with the same arguments, also rebuilds with the builder's network egress blocked and exits 0 only when the rebuilt digest is the published one (docs/REBUILD.md).

@@ -27,7 +27,7 @@
     }
   ],
   "build_method": "source-rebuild-node",
-  "chain_id": 1486,
+  "chain_id": 1512,
   "dep_bumps": [
     {
       "module": "fflate",
@@ -43,6 +43,11 @@
       "module": "ws",
       "to": "8.23.0",
       "why": "GHSA-37g9-w4hg-h9qr: ws 8.21.3 -> 8.23.0"
+    },
+    {
+      "module": "mongodb",
+      "to": "7.8.0",
+      "why": "GHSA-77w5-j825-v4qm, GHSA-qmhq-mh7j-xr7c: mongodb 7.6.0 -> 7.8.0"
     }
   ],
   "expected_residuals": [],
@@ -94,9 +99,9 @@
     ],
     "ref": "v4.16.9",
     "repo": "https://github.com/NodeBB/NodeBB",
-    "source_date_epoch": 1796464845,
+    "source_date_epoch": 1796781654,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v4.16.9-CE-ubuntu24.04-r6 was cut (2026-12-05T10:00:45Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9df08d2c0987, dated 2026-11-20T14:54:28Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v4.16.9-CE-ubuntu24.04-r7 was cut (2026-12-09T02:00:54Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9df08d2c0987, dated 2026-11-20T14:54:28Z (source.commit_epoch)."
   },
   "version": "v4.16.9"
 }

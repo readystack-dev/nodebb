@@ -1,4 +1,4 @@
-# Provenance — NodeBB (`v4.16.9-CE-ubuntu24.04-r6`)
+# Provenance — NodeBB (`v4.16.9-CE-ubuntu24.04-r7`)
 
 Every item below is copied from a record in this archive; the record is named in brackets.
 
@@ -13,24 +13,24 @@ Every item below is copied from a record in this archive; the record is named in
 
 - Method: `source-rebuild-node`; base image `ubuntu:24.04`
 - Built with `--network=none` from vendored source, dependencies and base images; BuildKit pinned to `moby/buildkit:v0.31.2` (shipped in `toolchain/`).
-- SOURCE_DATE_EPOCH: `1796464845` [`SOURCE_DATE_EPOCH.txt`]
+- SOURCE_DATE_EPOCH: `1796781654` [`SOURCE_DATE_EPOCH.txt`]
 - Frozen inputs: [`docs/provenance/FREEZE_MANIFEST.json`], build recipe: [`docs/provenance/BUILD_RECIPE.json`].
 
 ## Output
 
-- Published image: `readystack/nodebb:v4.16.9-CE-ubuntu24.04-r6` — index digest `sha256:34c064085cd2f5758aad5663d24af6e641bea528de8d52ed6078bdab987a1b25` [`docs/provenance/LOCKED_DIGEST.txt`]
-- linux/amd64 image digest `sha256:3e2061eb65665fed70261569f777b84744baf156104e92341358a9c64772e5ac` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
+- Published image: `readystack/nodebb:v4.16.9-CE-ubuntu24.04-r7` — index digest `sha256:4ea5f188db2d0227724d3eb7e7d866c173b90a06257305ab268491778698ec23` [`docs/provenance/LOCKED_DIGEST.txt`]
+- linux/amd64 image digest `sha256:4f4e0bf666e7ad1085ee4e1980f45cd73992ca7c1a7b0baec10f8ca93d73480d` — reproduced from this archive before publishing [`docs/provenance/REPRO_VERIFICATION.json`].
 
 ## Attestations and signature
 
 - SBOM + SLSA provenance attached to the image: attached: an SPDX SBOM and SLSA v1 provenance [`docs/provenance/SCOUT_VERDICT.json`]
-- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/nodebb:v4.16.9-CE-ubuntu24.04-r6`
+- cosign signature by the ReadyStack release key: verified before publishing. Check it: `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/nodebb:v4.16.9-CE-ubuntu24.04-r7`
 
 ## Pinned inputs, and why
 
-- 21 pinned inputs, each with where it came from, why this one, how it was checked and when it was decided: `docs/PINS.md` [`docs/provenance/PINS.json`] (upstream source 2, base and build images 2, image digests 1, language runtimes and toolchains 1, dependency versions readystack sets 8, pins in the kit's dockerfiles 3, readystack's build engine 1, dependencies upstream chose 2, services the release checks run beside 1).
+- 22 pinned inputs, each with where it came from, why this one, how it was checked and when it was decided: `docs/PINS.md` [`docs/provenance/PINS.json`] (upstream source 2, base and build images 2, image digests 1, language runtimes and toolchains 1, dependency versions readystack sets 9, pins in the kit's dockerfiles 3, readystack's build engine 1, dependencies upstream chose 2, services the release checks run beside 1).
 
 ## Build trail
 
-- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r6.trail.json`, published beside this archive and signed with the release key (`ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r6.trail.json.sigstore`), and readable at https://readystack.dev/products/nodebb/trail/v4.16.9-CE-ubuntu24.04-r6.
+- How this release passed through the ReadyStack harness, record by record (every chain, drive, stage, review round, defect and check, each naming the record it is copied from): `ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r7.trail.json`, published beside this archive and signed with the release key (`ReadyStack-nodebb-v4.16.9-CE-ubuntu24.04-r7.trail.json.sigstore`), and readable at https://readystack.dev/products/nodebb/trail/v4.16.9-CE-ubuntu24.04-r7.
 
