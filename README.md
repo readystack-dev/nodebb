@@ -2,15 +2,17 @@
 
 **Stable, Open-source Releases, Automated** · [readystack.dev](https://readystack.dev)
 
-[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fnodebb-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/nodebb) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/nodebb)](https://hub.docker.com/r/readystack/nodebb)
+[![Docker Hub](https://img.shields.io/badge/Docker%20Hub-readystack%2Fnodebb-2496ED?logo=docker&logoColor=white)](https://hub.docker.com/r/readystack/nodebb) [![Docker pulls](https://img.shields.io/docker/pulls/readystack/nodebb)](https://hub.docker.com/r/readystack/nodebb) [![Grade at release](https://img.shields.io/badge/grade%20at%20release-A%20%2894%25%29-2ea44f)](https://readystack.dev/products/nodebb) [![Signed: cosign](https://img.shields.io/badge/signed-cosign-2ea44f)](https://readystack.dev/keys/cosign.pub) ![SBOM: SPDX](https://img.shields.io/badge/SBOM-SPDX-2ea44f) ![Provenance: SLSA v1](https://img.shields.io/badge/provenance-SLSA%20v1-2ea44f) ![Offline rebuild: verified](https://img.shields.io/badge/offline%20rebuild-verified-2ea44f)
 
 # NodeBB: ReadyStack build kit
 
 The offline build kit for the Docker image `readystack/nodebb:v4.16.9-CE-ubuntu24.04-r7`. It holds what the image is built from (upstream source, base images, toolchain, pinned dependencies) and the documents, so the image can be rebuilt with no network access (`docker build --network=none`).
 
 - Release: [v4.16.9-CE-ubuntu24.04-r7](https://github.com/readystack-dev/nodebb/releases/tag/v4.16.9-CE-ubuntu24.04-r7)
-- Image: [`docker.io/readystack/nodebb:v4.16.9-CE-ubuntu24.04-r7`](https://hub.docker.com/r/readystack/nodebb/tags), manifest digest `sha256:4ea5f188db2d0227724d3eb7e7d866c173b90a06257305ab268491778698ec23`
+- Image: [`docker.io/readystack/nodebb:v4.16.9-CE-ubuntu24.04-r7`](https://hub.docker.com/r/readystack/nodebb/tags), manifest digest `sha256:4f4e0bf666e7ad1085ee4e1980f45cd73992ca7c1a7b0baec10f8ca93d73480d`
 - Product page: https://readystack.dev/products/nodebb
+- Source and build recipe: https://readystack.dev/products/nodebb/recipe
+- Build trail: https://readystack.dev/products/nodebb/trail/v4.16.9-CE-ubuntu24.04-r7
 - Defects: this repository's Issues (defects recorded from 25 November 2026 on) and https://readystack.dev/defects.html?product=nodebb
 
 ## The image
@@ -26,6 +28,18 @@ NodeBB is forum software with real-time discussions and notifications, categorie
 A typical use: An open-source project runs its support forum on NodeBB. Questions sit in categories, new replies and notifications appear without reloading the page, the forum works on phones as well as desktops, and plugins add the integrations the project needs.
 
 From the upstream project's own description: https://github.com/NodeBB/NodeBB.
+
+## This release
+
+- Docker Scout policy grade at release: **A** (94%), graded 2026-12-09 with `docker scout policy` (CLI 1.26.0, docker-default configuration).
+  - Docker Scout counts 102 packages with copyleft licences (GPL, LGPL, MPL), 96 of them operating-system packages (it counts only packages whose licence it can read; the SBOM lists every component).
+- Signed with ReadyStack's release key (fingerprint `04daa92344a52dbc`): https://readystack.dev/keys/cosign.pub.
+- Runs as a non-root user (`nodebb`).
+- Attestations on the image: an SPDX SBOM and SLSA provenance v1.
+- Rebuilt from this kit with network egress blocked on 2026-12-09; the rebuilt image digest is the published one.
+- Base: Ubuntu 24.04.
+
+The current grade, measured again every day, is on https://readystack.dev/products/nodebb.
 
 NodeBB is distributed under its upstream licence (GPL-3.0-only); the kit contains upstream's source under that licence, and each vendored component under its own.
 
