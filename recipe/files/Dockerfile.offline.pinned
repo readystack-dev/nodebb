@@ -3,8 +3,8 @@
 # NO install verb offline — the fully-resolved, prod-pruned node_modules is COPYd verbatim.
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2 AS nodedist
 COPY vendored/node/ /nodedist/
-RUN cd /nodedist && echo '87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a  node-v24.23.0-linux-x64.tar.gz' | sha256sum -c - && \
-    mkdir -p /opt/node && tar -xzf node-v24.23.0-linux-x64.tar.gz -C /opt/node --strip-components=1 --no-same-owner && \
+RUN cd /nodedist && echo 'dde10a3a9dc4b3a942ecd0aef322dd9ed3ad869eebe7988cfba8101efd6ea937  node-v24.24.0-linux-x64.tar.gz' | sha256sum -c - && \
+    mkdir -p /opt/node && tar -xzf node-v24.24.0-linux-x64.tar.gz -C /opt/node --strip-components=1 --no-same-owner && \
     mkdir -p /opt/node/share/doc/nodejs && mv /opt/node/LICENSE /opt/node/share/doc/nodejs/LICENSE && \
     rm -rf /opt/node/CHANGELOG.md /opt/node/README.md /opt/node/lib/node_modules/npm /opt/node/lib/node_modules/corepack /opt/node/bin/npm /opt/node/bin/npx /opt/node/bin/corepack
 FROM ubuntu:24.04@sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2
@@ -18,7 +18,7 @@ RUN --mount=type=bind,source=vendored/debs,target=/tmp/debs \
     rm -rf /var/lib/apt/lists/* \
            /var/log/dpkg.log /var/log/alternatives.log /var/log/apt /var/cache/ldconfig/aux-cache /var/cache/fontconfig
 COPY --from=nodedist /opt/node/ /usr/local/
-ARG SOURCE_DATE_EPOCH=1796781654
+ARG SOURCE_DATE_EPOCH=1797089146
 RUN node --version && groupadd -r -g 1001 nodebb && useradd -r -u 1001 -g nodebb -d /app -m nodebb && \
     : "${SOURCE_DATE_EPOCH:?SOURCE_DATE_EPOCH must be set for a reproducible build}" && \
     sed -ri "s/^([^:]*:[^:]*):[0-9]*:/\1:$((SOURCE_DATE_EPOCH/86400)):/" /etc/shadow && \
@@ -28,7 +28,7 @@ RUN mkdir -p /app /app/public/uploads /app/logs && chown -R nodebb:nodebb /app /
 COPY entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chown nodebb:nodebb /usr/local/bin/entrypoint.sh; chmod 0755 /usr/local/bin/entrypoint.sh
 LABEL org.opencontainers.image.title="NodeBB"
-LABEL org.opencontainers.image.version="v4.16.9-CE-ubuntu24.04-r7"
+LABEL org.opencontainers.image.version="v4.16.9-CE-ubuntu24.04-r8"
 LABEL org.opencontainers.image.licenses="GPL-3.0-only"
 LABEL org.opencontainers.image.source="https://github.com/readystack-dev/nodebb"
 LABEL org.opencontainers.image.description="Self-hosted community forum platform"
