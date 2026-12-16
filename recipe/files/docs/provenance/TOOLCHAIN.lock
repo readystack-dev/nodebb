@@ -1,9 +1,9 @@
 {
   "apt_refresh": [
     {
-      "min_version": "5.38.2-3.2ubuntu0.7",
+      "min_version": "5.38.2-3.2ubuntu0.8",
       "package": "perl-base",
-      "reason": "USN-9006-1: perl-base 5.38.2-3.2ubuntu0.6 -> 5.38.2-3.2ubuntu0.7"
+      "reason": "USN-9806-1: perl-base 5.38.2-3.2ubuntu0.7 -> 5.38.2-3.2ubuntu0.8"
     },
     {
       "min_version": "1.20.1-6ubuntu2.12",
@@ -32,7 +32,7 @@
     }
   ],
   "build_method": "source-rebuild-node",
-  "chain_id": 1616,
+  "chain_id": 1658,
   "dep_bumps": [
     {
       "module": "fflate",
@@ -58,12 +58,12 @@
   "expected_residuals": [],
   "images": [
     {
-      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
+      "digest": "sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb",
       "ref": "ubuntu:24.04",
       "role": "builder"
     },
     {
-      "digest": "sha256:261d8cb462e9e7dba34577fd5e443220b1d9cc650157958bbab4523a5c5124e2",
+      "digest": "sha256:71ce974fca8456629225ce15108a7d8907a5a24da3afc1d45936d043dbf0d8eb",
       "ref": "ubuntu:24.04",
       "role": "base"
     }
@@ -104,9 +104,9 @@
     ],
     "ref": "v4.16.9",
     "repo": "https://github.com/NodeBB/NodeBB",
-    "source_date_epoch": 1797089146,
+    "source_date_epoch": 1797444132,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v4.16.9-CE-ubuntu24.04-r8 was cut (2026-12-12T15:25:46Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9df08d2c0987, dated 2026-11-20T14:54:28Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v4.16.9-CE-ubuntu24.04-r9 was cut (2026-12-16T18:02:12Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9df08d2c0987, dated 2026-11-20T14:54:28Z (source.commit_epoch)."
   },
   "version": "v4.16.9"
 }
