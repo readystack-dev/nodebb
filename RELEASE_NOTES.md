@@ -1,15 +1,15 @@
-# NodeBB v4.16.9 — ReadyStack release `v4.16.9-CE-ubuntu24.04-r11`
+# NodeBB v4.16.9 — ReadyStack release `v4.16.9-CE-ubuntu24.04-r12`
 
-Generated 2026-12-18 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
+Generated 2026-12-21 from this release's build records and strategy. Statements that come from a single record name it in brackets; the others come from this release's strategy and build log.
 
 ## Release
 
-- **Image:** `readystack/nodebb:v4.16.9-CE-ubuntu24.04-r11` (linux/amd64). Index digest `sha256:343d9ba05f30a19855fa990d968550b36e019b804fbd1db7ef29d9d265e3d0ea` [`docs/provenance/LOCKED_DIGEST.txt`].
-- **Image manifest digest:** `sha256:9b38359f710db5b8ebdd1a1afe549ee6a99c24f41d70a23834952afe8ee3f962` [`TARGET_DIGEST.txt`].
+- **Image:** `readystack/nodebb:v4.16.9-CE-ubuntu24.04-r12` (linux/amd64). Index digest `sha256:90fd47b880c48850f29cddb00a08bfe571bfada0e446c2d600555346bbf91a1c` [`docs/provenance/LOCKED_DIGEST.txt`].
+- **Image manifest digest:** `sha256:cdfa48b3b52f2289744ba8a70c6b087dd2392c23a77bc625b980701ff5973d85` [`TARGET_DIGEST.txt`].
 - **Upstream:** NodeBB v4.16.9 built from source at `v4.16.9` of https://github.com/NodeBB/NodeBB — upstream notes: https://github.com/NodeBB/NodeBB/releases/tag/v4.16.9 [`docs/provenance/BUILD_RECIPE.json`].
 - **Base image:** `ubuntu:24.04`; runtime user `nodebb`.
 - **Build:** `source-rebuild-node`, built offline with `--network=none`.
-- **Supersedes:** ReadyStack release `v4.16.9-CE-ubuntu24.04-r10`.
+- **Supersedes:** ReadyStack release `v4.16.9-CE-ubuntu24.04-r11`.
 
 ## What changed in this release
 
@@ -19,18 +19,19 @@ Generated 2026-12-18 from this release's build records and strategy. Statements 
   - `cross-spawn` at least `7.1.1` (shipped: `7.1.1`)
   - `ws` at least `8.23.0` (shipped: `8.23.0`)
   - `mongodb` at least `7.8.0` (shipped: `7.8.0`)
-- NodeBB v4.16.9 is unchanged from the release this supersedes (v4.16.9-CE-ubuntu24.04-r10); this release rebuilds it. Changes: curl moves from 8.5.0-2ubuntu10.16 to 8.5.0-2ubuntu10.17 (CVE-2026-8926, UBUNTU-CVE-2026-111480, UBUNTU-CVE-2026-111481, UBUNTU-CVE-2026-111482, ...); perl-base moves from 5.38.2-3.2ubuntu0.8 to 5.38.2-3.2ubuntu0.9 (UBUNTU-CVE-2017-20230, UBUNTU-CVE-2025-40909, UBUNTU-CVE-2026-139841, UBUNTU-CVE-2026-139842, ...). Settings, ports and data volumes are those of v4.16.9-CE-ubuntu24.04-r10: replace the container with this image on the same volumes.
+  - `parse5` at least `8.1.1` (shipped: `8.1.1`)
+- NodeBB v4.16.9 is unchanged from the release this supersedes (v4.16.9-CE-ubuntu24.04-r11); this release rebuilds it. Changes: parse5 moves from 7.3.0 to 8.1.1 (GHSA-wp8c-jm64-5g84). Settings, ports and data volumes are those of v4.16.9-CE-ubuntu24.04-r11: replace the container with this image on the same volumes.
 
-## Security status at release (measured 2026-12-18)
+## Security status at release (measured 2026-12-21)
 
 - **Docker Scout:** 0 fixable critical/high vulnerabilities; runs as `nodebb` (non-root); SBOM + provenance attestations present (SPDX SBOM + SLSA v1) [`docs/provenance/SCOUT_VERDICT.json`].
 - **OSV cross-check:** no fixable critical/high vulnerability beyond Docker Scout's findings.
-- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/nodebb:v4.16.9-CE-ubuntu24.04-r11` (signatures are recorded in the public Sigstore transparency log).
+- **Signature:** cosign signature verified by ReadyStack's release gate before publishing; check it yourself with `cosign verify --key https://readystack.dev/keys/cosign.pub readystack/nodebb:v4.16.9-CE-ubuntu24.04-r12` (signatures are recorded in the public Sigstore transparency log).
 - **ReadyStack release check at release:** passed (ReadyStack's own test, not a Docker Scout grade). Vulnerabilities are disclosed every day and the image never changes, so it is re-checked daily, beside Docker Scout's own dated grade, at https://readystack.dev/queue.
 
 ## Reproducibility
 
-Rebuilds offline from this archive to the identical image digest `sha256:9b38359f710db5b8ebdd1a1afe549ee6a99c24f41d70a23834952afe8ee3f962`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
+Rebuilds offline from this archive to the identical image digest `sha256:cdfa48b3b52f2289744ba8a70c6b087dd2392c23a77bc625b980701ff5973d85`: run `./BUILD_OFFLINE.sh`, then `./VERIFY_OFFLINE.sh` (add `--online` to confirm the Docker Hub tag holds the same digest). Before publishing, ReadyStack rebuilt the kit with `./BUILD_OFFLINE.sh` and compared the result with the published digest [`docs/provenance/REPRO_VERIFICATION.json`], then ran `./BUILD_OFFLINE.sh` and `./VERIFY_OFFLINE.sh` from this archive (without `--online`).
 
 ## Validation
 
@@ -38,15 +39,15 @@ Rebuilds offline from this archive to the identical image digest `sha256:9b38359
 
 ## Known issues
 
-- **low** (ReadyStack package): The image refuses to start without NODEBB_ADMIN_PASSWORD, although NodeBB uses it only when it creates the administrator on an empty database [`RSD-nodebb-6c5e512f0c`] (carried from `v4.16.3-CE-ubuntu24.04-r1`, recorded there as `RSD-nodebb-82ea397569`)
-- **low** (upstream): NodeBB's asset build writes language files in a run-dependent key order (concurrent mutation in src/meta/languages.js) [`RSD-nodebb-5de34b882e`] (carried from `v4.16.0-CE-bookworm-r2`, recorded there as `RSD-nodebb-69ef4ce66c`)
+- **low** (ReadyStack package): The image refuses to start without NODEBB_ADMIN_PASSWORD, although NodeBB uses it only when it creates the administrator on an empty database [`RSD-nodebb-00135d73df`] (carried from `v4.16.3-CE-ubuntu24.04-r1`, recorded there as `RSD-nodebb-82ea397569`)
+- **low** (upstream): NodeBB's asset build writes language files in a run-dependent key order (concurrent mutation in src/meta/languages.js) [`RSD-nodebb-3ae4e98bf0`] (carried from `v4.16.0-CE-bookworm-r2`, recorded there as `RSD-nodebb-69ef4ce66c`)
 
 ## Verify this archive
 
 ```
 sha256sum -c CHECKSUMS.sha256
 ./BUILD_OFFLINE.sh && ./VERIFY_OFFLINE.sh --online
-cosign verify --key https://readystack.dev/keys/cosign.pub readystack/nodebb:v4.16.9-CE-ubuntu24.04-r11
+cosign verify --key https://readystack.dev/keys/cosign.pub readystack/nodebb:v4.16.9-CE-ubuntu24.04-r12
 ```
 
 ReadyStack records every signature in the public Sigstore transparency log (Rekor), so the command needs no extra flags.
