@@ -44,10 +44,20 @@
       "min_version": "8.5.0-2ubuntu10.17",
       "package": "curl",
       "reason": "CVE-2026-8926, UBUNTU-CVE-2026-111480, UBUNTU-CVE-2026-111481, UBUNTU-CVE-2026-111482 \u2026: curl 8.5.0-2ubuntu10.16 -> 8.5.0-2ubuntu10.17"
+    },
+    {
+      "min_version": "2.39-0ubuntu8.14",
+      "package": "libc-bin",
+      "reason": "UBUNTU-CVE-2026-146837: libc-bin 2.39-0ubuntu8.13 -> 2.39-0ubuntu8.14"
+    },
+    {
+      "min_version": "2.39-0ubuntu8.14",
+      "package": "libc6",
+      "reason": "UBUNTU-CVE-2026-146837: libc6 2.39-0ubuntu8.13 -> 2.39-0ubuntu8.14"
     }
   ],
   "build_method": "source-rebuild-node",
-  "chain_id": 1723,
+  "chain_id": 1751,
   "dep_bumps": [
     {
       "module": "fflate",
@@ -129,9 +139,9 @@
     ],
     "ref": "v4.16.9",
     "repo": "https://github.com/NodeBB/NodeBB",
-    "source_date_epoch": 1797967630,
+    "source_date_epoch": 1798106743,
     "source_date_epoch_basis": "release-cut",
-    "source_date_epoch_provenance": "the time release v4.16.9-CE-ubuntu24.04-r13 was cut (2026-12-22T19:27:10Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9df08d2c0987, dated 2026-11-20T14:54:28Z (source.commit_epoch)."
+    "source_date_epoch_provenance": "the time release v4.16.9-CE-ubuntu24.04-r14 was cut (2026-12-24T10:05:43Z), by scripts/rerelease-agenda.py: ReadyStack dates an image by when its release was packaged (owner 2026-11-10), recorded here once and used by every rebuild of the release; it builds upstream commit 9df08d2c0987, dated 2026-11-20T14:54:28Z (source.commit_epoch)."
   },
   "version": "v4.16.9"
 }
